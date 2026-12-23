@@ -1,0 +1,10 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mgratzer.pull-request",
+	"version": "0.3.0",
+	"default": "off",
+	"title": "Pull request",
+	"description": "Shows a session's pull requests under the message box: the number and whether it is failing, waiting for review, approved, merged and so on; and on the sidebar's sessions which have one. Read with the gh command on the session's machine.",
+	"icon": "call_split",
+	"requires": ["pi.coding", "pi.environments", "pi.files", "pi.harness", "pi.sessions", "pi.transcript"]
+}

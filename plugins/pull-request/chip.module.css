@@ -1,0 +1,176 @@
+/* The indicator and how many more there are. */
+.row {
+	display: inline-flex;
+	flex: none;
+	align-items: baseline;
+}
+
+/* One pill, so the count reads as the pull requests': its two parts divided by a line. */
+.joined {
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.joined > .chip:first-child {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.joined > .more {
+	border-inline-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+/* The indicator, in the look of the figures at the other end of the composer's footer. */
+.chip,
+.item {
+	--status: var(--semantic-color-text-secondary);
+}
+
+.chip {
+	display: inline-flex;
+	flex: none;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-control-padding-block-small)
+		var(--semantic-dimension-space-control-padding-inline-small);
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	letter-spacing: var(--semantic-typography-ui-tertiary-letter-spacing);
+	font-variant-numeric: tabular-nums;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+:is(.chip, .item, .badge):is([data-status="failing"], [data-status="conflicts"], [data-status="closed"]) {
+	--status: var(--semantic-color-text-negative);
+}
+
+:is(.chip, .item, .badge):is([data-status="running"], [data-status="review"], [data-status="changes"]) {
+	--status: var(--semantic-color-text-warning);
+}
+
+:is(.chip, .item, .badge):is([data-status="approved"], [data-status="open"]) {
+	--status: var(--semantic-color-text-positive);
+}
+
+:is(.chip, .item, .badge)[data-status="merged"] {
+	--status: var(--semantic-color-text-information);
+}
+
+/* No taller than the line, so the text stays on the row's baseline. */
+.icon {
+	display: inline-flex;
+	align-self: center;
+	color: var(--status);
+}
+
+.icon > svg {
+	inline-size: 1.25em;
+	block-size: 1.25em;
+}
+
+.status {
+	color: var(--status);
+}
+
+@media (hover: hover) {
+	.chip:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+:is(.chip, .item):focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-ring);
+}
+
+/* A narrow composer (a phone's) keeps the icon and the number: the colour and the name say the status. */
+@container (inline-size <= 40rem) {
+	.status {
+		display: none;
+	}
+}
+
+/* `+2`: a button in the chip's look. */
+.more {
+	border: 0 solid;
+	background: none;
+	color: var(--status);
+	cursor: pointer;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	margin: var(--semantic-dimension-space-gap-small) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A pull request in the list: its title takes what the others leave. */
+.item {
+	display: flex;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: min(32rem, 80vw);
+	padding: var(--semantic-dimension-space-control-padding-block-small) 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	letter-spacing: var(--semantic-typography-ui-secondary-letter-spacing);
+	text-decoration: none;
+}
+
+.number {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.title {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.state {
+	flex: none;
+	margin-inline-start: var(--semantic-dimension-space-gap-medium);
+	color: var(--status);
+}
+
+@media (hover: hover) {
+	.item:hover .title {
+		text-decoration: underline;
+	}
+}
+
+/* On a session's row in the sidebar, before its time or its mark. */
+.badge {
+	--status: var(--semantic-color-text-secondary);
+
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin-inline-end: var(--semantic-dimension-space-gap-small);
+	color: var(--status);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+
+.badge > svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.badge > span {
+	color: var(--semantic-color-text-secondary);
+}
+
+/* The sidebar's section that only watches its rows takes no room. */
+section:has(> .watcher) {
+	display: none;
+}
